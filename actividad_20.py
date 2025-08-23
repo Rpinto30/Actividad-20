@@ -16,12 +16,13 @@ class Employee:
         if ID != '': self.__ID = ID
         else: print("Entrada no valida")
 
+    def show_inf(self): print(self.name, self.position)
 
 class Departament:
-    def __init__(self, name, ID, employeers):
+    def __init__(self, name, ID):
         self.name = name #Es algo que todos pueden ver y no hay problema
         self.__ID = ID #Privada porque podria ser una clave unica para todos
-        self.__employeers = employeers  #Privada para que las personas no puedan manipularla
+        self.__employeers = {}  #Privada para que las personas no puedan manipularla
     #Getter
     def get_ID(self): return self.__ID
     def get_employeers(self): return self.__employeers
@@ -31,11 +32,16 @@ class Departament:
         else: print("Entrada no valida")
     def set_employeers(self, employeers): self.__employeers = employeers
 
+    def show_inf(self):
+        print(self.name, self.__ID, self.__employeers)
+
+    def add_empleado(self, empleado): self.__employeers[empleado.get_ID()] = empleado
+
 class Company:
-    def __init__(self, name, register_number, departaments):
+    def __init__(self, name, register_number):
         self.name = name
         self.__register_number = register_number #Es un parametro que es recomendable que no todos lo sepan
-        self.__departaments = departaments #Privada para que las personas no puedan manipularla
+        self.__departaments = {} #Privada para que las personas no puedan manipularla
 
     # Getter
     def get_register_number(self): return self.__register_number
@@ -46,6 +52,28 @@ class Company:
         if register_number != '': self.__register_number = register_number
         else: print("Entrada no valida")
 
-    def set_departaments(self, departaments): self.__departaments = departaments
+    def add_departamento(self, depart):
+        self.__departaments[depart.get_ID()] = depart
+
+    def show_departaments(self):
+        for num,dep in enumerate(self.__departaments.values(),1):
+            print(f"{num}) ", end='')
+            dep.show_inf()
+
+empleados = [Employee("Carlos", 'Administrador', 500, 'A8F7D'), Employee('Jose', 'Programador',999999, 'DF681A')]
+departamentos = [Departament('Departamento1', 'A98D0C5'), Departament('Departamento2', 'CA7815')]
+
+company = Company('Juegos bonitos', '236551126')
+
+company.add_departamento(departamentos[0])
+company.add_departamento(departamentos[1])
+
+departamentos[0].add_empleado(empleados[1])
+departamentos[1].add_empleado(empleados[0])
 
 
+for num, i in enumerate(empleados, 1):
+    print(f"{num}) ", end='')
+    i.show_inf()
+print()
+company.show_departaments()
